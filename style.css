@@ -1,0 +1,22 @@
+/*
+Theme Name: Falcon Trail Summit
+Theme URI: https://example.com/falcon-trail-summit/
+Author: Falcon Trail Theme
+Author URI: https://example.com/
+Description: A lightweight, Elementor-ready WordPress theme for Falcon Trail Summit. Global design system in global.css; frontpage.css loads only on the front page; page.css loads only on interior pages. Accessible (WCAG 2.1 AA), mobile-first responsive with a hamburger menu, Customizer-controlled header CTA, and editable footer widget areas.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: falcon-trail
+Tags: custom-menu, custom-logo, editor-style, featured-images, flexible-header, footer-widgets, one-column, two-columns, translation-ready, accessibility-ready, block-styles, theme-options
+*/
+
+/*
+The visual styles live in assets/css/ and are enqueued by inc/enqueue.php:
+  - assets/css/global.css      every page: tokens, base elements, header, footer, components
+  - assets/css/frontpage.css   front page only (is_front_page())
+  - assets/css/page.css        interior pages only (pages / single posts, not the front page)
+*/

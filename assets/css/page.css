@@ -1,0 +1,162 @@
+/* =========================================================================
+   Falcon Trail Summit — page.css
+   Loaded ONLY on interior pages (pages and single posts; not the front page).
+   Interior-page typography, container rhythm, and content-element styling.
+   Base tokens and shared elements live in global.css.
+   ========================================================================= */
+
+.page-main .page-content.container {
+	padding-block: 48px 64px;
+}
+
+.entry-header {
+	margin-bottom: 24px;
+}
+
+.entry-title {
+	margin: 0;
+	font-family: var(--font-heading);
+	font-weight: 500;
+	font-size: clamp(2rem, 4vw, 2.75rem);
+	line-height: 1.1;
+	color: var(--color-ink);
+}
+
+/* Prose content (also used by classic editor content; Elementor pages skip
+   this container and rely on global.css + widget styling). */
+.entry-content > * + * {
+	margin-top: 1em;
+}
+
+.entry-content h2 {
+	font-size: 1.9rem;
+	margin-top: 1.6em;
+}
+
+.entry-content h3 {
+	font-size: 1.45rem;
+	margin-top: 1.4em;
+}
+
+.entry-content a {
+	color: var(--color-accent);
+}
+
+.entry-content a:hover {
+	color: var(--color-accent-dark);
+}
+
+.entry-content ul,
+.entry-content ol {
+	padding-left: 1.4em;
+}
+
+.entry-content li + li {
+	margin-top: 0.35em;
+}
+
+.entry-content blockquote {
+	margin: 1.5em 0;
+	padding: 8px 0 8px 20px;
+	border-left: 2px solid var(--color-accent);
+	font-family: var(--font-heading);
+	font-size: 1.25rem;
+	line-height: 1.4;
+	color: var(--color-body);
+}
+
+.entry-content blockquote p:last-child {
+	margin-bottom: 0;
+}
+
+.entry-content table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+}
+
+.entry-content th,
+.entry-content td {
+	padding: 10px 12px;
+	border-bottom: 1px solid var(--color-line);
+	text-align: left;
+}
+
+.entry-content th {
+	font-weight: 600;
+}
+
+.entry-content figure {
+	margin: 1.5em 0;
+}
+
+.entry-content figcaption {
+	margin-top: 8px;
+	font-size: 12px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--color-muted);
+}
+
+.entry-content .alignwide {
+	margin-inline: calc(-1 * var(--gutter));
+}
+
+.entry-content .wp-block-image img {
+	display: block;
+}
+
+/* Post navigation + simple loop (index.php fallback). */
+.loop-item {
+	padding-block: 24px;
+	border-bottom: 1px solid var(--color-line);
+}
+
+.loop-item__title {
+	margin: 0 0 8px;
+	font-family: var(--font-heading);
+	font-weight: 500;
+	font-size: 1.6rem;
+}
+
+.loop-item__title a {
+	text-decoration: none;
+	color: var(--color-ink);
+}
+
+.loop-item__title a:hover {
+	color: var(--color-accent);
+}
+
+.loop-item__excerpt p:last-child {
+	margin-bottom: 0;
+}
+
+.post-navigation,
+.pagination {
+	margin-top: 32px;
+	font-size: 14px;
+}
+
+.post-navigation .nav-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+
+/* Interior-page form fields (classic/comment/search forms). */
+.page-main .search-form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.page-main .search-form input[type="search"] {
+	flex: 1 1 240px;
+	min-height: 44px;
+	border: 1px solid var(--color-line-strong);
+	border-radius: var(--radius);
+	padding: 0 12px;
+	background: #FFFFFF;
+	color: var(--color-ink);
+}
