@@ -1,10 +1,11 @@
 <?php
 /**
- * Footer template.
+ * Footer template (matches the reference design).
  *
- * Row 1: two editable widget columns (left = text/info; right = form-capable).
- * Row 2: left widget | footer menu links | right widget.
- * No hard-coded form markup — use a form widget/plugin in Row 1 Right if needed.
+ * Row 1: left = brokerage/address line; right = legal links.
+ * Below: full-width disclaimer line.
+ * All text and links are editable in Appearance → Customize →
+ * Falcon Trail Theme → Footer Content. No widget areas are rendered.
  *
  * @package FalconTrail
  */
@@ -12,46 +13,45 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+$footer_about       = get_theme_mod( 'footer_col1_text', falcon_trail_footer_default( 'col1' ) );
+$footer_disclaimer = get_theme_mod( 'footer_disclaimer', falcon_trail_footer_default( 'disclaimer' ) );
 ?>
+
+<?php get_template_part( 'template-parts/showing-band' ); ?>
+
 <footer class="site-footer" role="contentinfo">
-	<div class="container">
+	<div class="container footer-inner">
 
-		<?php if ( is_active_sidebar( 'footer_row1_left' ) || is_active_sidebar( 'footer_row1_right' ) ) : ?>
-			<div class="footer-row footer-row--primary">
-				<div class="footer-col footer-col--left">
-					<?php dynamic_sidebar( 'footer_row1_left' ); ?>
-				</div>
-				<div class="footer-col footer-col--right">
-					<?php dynamic_sidebar( 'footer_row1_right' ); ?>
-				</div>
-			</div>
-		<?php endif; ?>
+		<p class="footer-about"><?php echo wp_kses_post( $footer_about ); ?></p>
 
-		<?php if ( is_active_sidebar( 'footer_row2_left' ) || has_nav_menu( 'footer' ) || is_active_sidebar( 'footer_row2_right' ) ) : ?>
-			<div class="footer-row footer-row--secondary">
-				<div class="footer-widget footer-widget--left">
-					<?php dynamic_sidebar( 'footer_row2_left' ); ?>
-				</div>
+		<nav class="footer-nav" aria-label="<?php esc_attr_e( 'Footer menu', 'falcon-trail' ); ?>">
+			<?php if ( has_nav_menu( 'footer' ) ) : ?>
+				<?php
+				wp_nav_menu( array(
+					'theme_location' => 'footer',
+					'container'      => false,
+					'menu_id'        => 'footer-menu',
+					'menu_class'     => 'footer-menu',
+					'depth'          => 1,
+					'fallback_cb'    => false,
+				) );
+				?>
+			<?php else : ?>
+				<ul id="footer-menu" class="footer-menu">
+					<?php foreach ( falcon_trail_footer_links() as $link ) : ?>
+						<li>
+							<a href="<?php echo esc_url( $link['url'] ); ?>">
+								<?php echo esc_html( $link['label'] ); ?>
+							</a>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
+		</nav>
 
-				<nav class="footer-nav" aria-label="<?php esc_attr_e( 'Footer menu', 'falcon-trail' ); ?>">
-					<?php
-					if ( has_nav_menu( 'footer' ) ) {
-						wp_nav_menu( array(
-							'theme_location' => 'footer',
-							'container'      => false,
-							'menu_id'        => 'footer-menu',
-							'menu_class'     => 'footer-menu',
-							'depth'          => 1,
-							'fallback_cb'    => false,
-						) );
-					}
-					?>
-				</nav>
-
-				<div class="footer-widget footer-widget--right">
-					<?php dynamic_sidebar( 'footer_row2_right' ); ?>
-				</div>
-			</div>
+		<?php if ( '' !== trim( (string) $footer_disclaimer ) ) : ?>
+			<p class="footer-disclaimer"><?php echo wp_kses_post( $footer_disclaimer ); ?></p>
 		<?php endif; ?>
 
 	</div>

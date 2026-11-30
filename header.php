@@ -46,7 +46,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<span class="screen-reader-text"><?php esc_html_e( 'Menu', 'falcon-trail' ); ?></span>
 		</button>
 
-		<nav id="site-navigation" class="site-navigation" aria-label="<?php esc_attr_e( 'Primary menu', 'falcon-trail' ); ?>">
+		<nav id="site-navigation" class="site-navigation primary-nav" aria-label="<?php esc_attr_e( 'Primary menu', 'falcon-trail' ); ?>">
 			<?php
 			wp_nav_menu( array(
 				'theme_location' => 'primary',

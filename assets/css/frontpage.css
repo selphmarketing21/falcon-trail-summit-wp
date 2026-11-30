@@ -6,6 +6,9 @@
 
 /* -------------------------------------------------------------------------
    1. Hero
+   Backgrounds: solid color, image, uploaded video, or YouTube embed.
+   Layer order (bottom → top): .hero__bg-* layers, .hero__scrim (Customizer
+   readability overlay), .hero__overlay (copy + bottom contrast gradient).
    ------------------------------------------------------------------------- */
 .hero {
 	position: relative;
@@ -13,16 +16,88 @@
 	align-items: flex-end;
 	height: 620px;
 	min-height: 440px;
-	background-color: #3C4A42;
-	background-size: cover;
-	background-position: center;
+	background-color: #3C4A42; /* Fallback before the color layer paints. */
 	color: var(--color-on-dark);
+	overflow: hidden;
+}
+
+/* Background layers; only the layer matching the active mode is displayed. */
+.hero__bg {
+	position: absolute;
+	inset: 0;
+	display: none;
+	z-index: 0;
+}
+
+.hero--bg-color .hero__bg--color {
+	display: block;
+	background-color: #3C4A42; /* Fallback if the inline Customizer color is absent. */
+}
+
+.hero--bg-image .hero__bg--image {
+	display: block;
+	background-size: cover;
+	background-position: center center;
+	background-color: #1C1F1E; /* Opaque fallback while the image loads. */
+}
+
+.hero--bg-video .hero__bg--video {
+	display: block;
+	background-color: #1C1F1E; /* Opaque fallback behind the video/iframe. */
+}
+
+/* Self-hosted video: fills the layer; object-fit crops the frame like a photo. */
+.hero__bg--video .hero__video {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	object-fit: cover;
+	object-position: center center;
+	pointer-events: none;
+}
+
+/* YouTube iframe: object-fit does not apply to iframe content, so keep the
+   player's native 16:9 geometry, scale it up to cover the layer, and center it. */
+.hero__bg--video .hero__youtube {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: max(100%, 177.78vh); /* 16:9 cover: width ≥ 16/9 × layer height */
+	height: auto;
+	aspect-ratio: 16 / 9;
+	border: 0;
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+	background-color: #1C1F1E;
+}
+
+.hero__bg--video[data-video-source="file"] .hero__youtube {
+	display: none;
+}
+
+.hero__bg--video[data-video-source="youtube"] .hero__video {
+	display: none;
+}
+
+/* Customizer readability scrim (color + opacity); hidden when disabled. */
+.hero__scrim {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background-color: rgba(28, 31, 30, 0.5);
+}
+
+.hero__scrim[hidden] {
+	display: none;
 }
 
 .hero__overlay {
 	position: relative;
+	z-index: 2;
 	width: 100%;
-	background: linear-gradient(0deg, rgba(18, 22, 20, 0.82), rgba(18, 22, 20, 0));
+	background: linear-gradient(0deg, rgba(18, 22, 20, 0.82), rgba(18, 22, 20, 0) 55%);
 }
 
 .hero__inner {
@@ -35,6 +110,7 @@
 	letter-spacing: 0.2em;
 	text-transform: uppercase;
 	color: var(--color-on-dark);
+	text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
 }
 
 .hero__title {
@@ -44,12 +120,14 @@
 	font-size: clamp(2.6rem, 6vw, 4.5rem);
 	line-height: 1.0;
 	color: var(--color-on-dark);
+	text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
 }
 
 .hero__media-note {
 	position: absolute;
 	top: 20px;
 	right: 20px;
+	z-index: 2;
 	margin: 0;
 	background: rgba(0, 0, 0, 0.5);
 	color: #FFFFFF;
@@ -297,59 +375,6 @@
 }
 
 /* -------------------------------------------------------------------------
-   7. Private showings (dark section, contact column + form grid)
+   7. Private showings band styles live in global.css (rendered by footer.php
+   on every page).
    ------------------------------------------------------------------------- */
-.showing-grid {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 32px 48px;
-}
-
-.showing-grid__col {
-	flex: 1 1 360px;
-	min-width: 0;
-	display: flex;
-	flex-direction: column;
-	gap: 14px;
-}
-
-.showing-grid__form {
-	flex: 1 1 480px;
-	min-width: 0;
-}
-
-.agent-block {
-	margin-top: 8px;
-	border-top: 1px solid #3E4341;
-	padding-top: 16px;
-	font-size: 14px;
-}
-
-.agent-block__name {
-	display: block;
-	font-size: 16px;
-	font-weight: 600;
-	color: var(--color-on-dark);
-}
-
-.agent-block__role {
-	color: var(--color-on-dark-muted);
-}
-
-.agent-block__phone {
-	color: var(--color-on-dark);
-	min-height: 44px;
-	display: inline-flex;
-	align-items: center;
-	text-decoration: none;
-}
-
-.agent-block__phone:hover {
-	text-decoration: underline;
-}
-
-.form-footnote {
-	margin: 0;
-	font-size: 12px;
-	color: var(--color-on-dark-muted);
-}

@@ -15,6 +15,5 @@ define( 'FALCON_TRAIL_URI', get_template_directory_uri() );
 
 require FALCON_TRAIL_DIR . '/inc/setup.php';
 require FALCON_TRAIL_DIR . '/inc/enqueue.php';
-require FALCON_TRAIL_DIR . '/inc/widgets.php';
 require FALCON_TRAIL_DIR . '/inc/customizer.php';
 require FALCON_TRAIL_DIR . '/inc/template-functions.php';

@@ -21,6 +21,14 @@ function falcon_trail_enqueue_assets() {
 
 	$ver = FALCON_TRAIL_VERSION;
 
+	/* ---- Theme style.css (base safety net; WordPress always looks for it) ---- */
+	wp_enqueue_style(
+		'falcon-trail-style',
+		get_stylesheet_uri(),
+		array(),
+		falcon_trail_asset_version( 'style.css' )
+	);
+
 	/* ---- Google Fonts: Cormorant Garamond (headings) + Inter (body) ---- */
 	wp_enqueue_style(
 		'falcon-trail-fonts',
@@ -33,7 +41,7 @@ function falcon_trail_enqueue_assets() {
 	wp_enqueue_style(
 		'falcon-trail-global',
 		FALCON_TRAIL_URI . '/assets/css/global.css',
-		array( 'falcon-trail-fonts' ),
+		array( 'falcon-trail-style', 'falcon-trail-fonts' ),
 		falcon_trail_asset_version( 'assets/css/global.css' )
 	);
 

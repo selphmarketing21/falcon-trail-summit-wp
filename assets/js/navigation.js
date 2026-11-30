@@ -49,3 +49,30 @@
 		}
 	});
 })();
+
+/* Hero background videos: force muted so browsers allow autoplay, and pause
+   them when the visitor prefers reduced motion. */
+(function () {
+	'use strict';
+	var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+	function applyMotion() {
+		document.querySelectorAll('video.hero__video').forEach(function (video) {
+			video.muted = true;
+			video.setAttribute('muted', 'muted');
+			if (reduceMotion.matches) {
+				video.pause();
+			} else {
+				var play = video.play();
+				if (play && typeof play.catch === 'function') {
+					play.catch(function () {});
+				}
+			}
+		});
+	}
+
+	applyMotion();
+	if (typeof reduceMotion.addEventListener === 'function') {
+		reduceMotion.addEventListener('change', applyMotion);
+	}
+})();

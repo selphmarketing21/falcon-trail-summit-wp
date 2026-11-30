@@ -356,6 +356,199 @@ textarea.form-control {
 }
 
 /* -------------------------------------------------------------------------
+   7b. Private Showings band (template-parts/showing-band.php, rendered by
+   footer.php on every page)
+   ------------------------------------------------------------------------- */
+.showing-band__inner {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 32px 48px;
+	padding-block: 64px;
+}
+
+.showing-band__copy {
+	flex: 1 1 360px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.showing-band__eyebrow {
+	margin: 0;
+	font-size: 12px;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--color-on-dark-muted);
+}
+
+.showing-band__title {
+	margin: 0;
+	font-family: var(--font-heading);
+	font-weight: 500;
+	font-size: clamp(1.9rem, 4vw, 2.75rem);
+	line-height: 1.05;
+	color: var(--color-on-dark);
+}
+
+.showing-band__text {
+	margin: 0;
+	color: var(--color-footer-link);
+}
+
+.showing-band__agent {
+	margin-top: 8px;
+	border-top: 1px solid #3E4341;
+	padding-top: 16px;
+	font-size: 14px;
+}
+
+.showing-band__agent-name {
+	display: block;
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--color-on-dark);
+}
+
+.showing-band__agent-role {
+	color: var(--color-on-dark-muted);
+}
+
+.showing-band__phone {
+	color: var(--color-on-dark);
+	min-height: 44px;
+	display: inline-flex;
+	align-items: center;
+	text-decoration: none;
+}
+
+.showing-band__phone:hover {
+	text-decoration: underline;
+}
+
+.showing-band__form {
+	flex: 1 1 480px;
+	min-width: 0;
+}
+
+/* Custom WYSIWYG / shortcode form content (Customizer → Private Showings Band
+ * → Form content). Kept visually consistent with the built-in dark form. */
+.showing-band__form--editor {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.showing-band__form--editor > * {
+	margin-top: 0;
+}
+
+.showing-band__form--editor form,
+.showing-band__form--editor .wpforms-container,
+.showing-band__form--editor .gform_wrapper,
+.showing-band__form--editor .wpcf7 {
+	margin: 0;
+}
+
+.showing-band__form--editor h3,
+.showing-band__form--editor h4,
+.showing-band__form--editor p {
+	margin: 0 0 4px;
+	color: var(--color-footer-link);
+}
+
+.showing-band__form--editor label {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 12px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--color-on-dark-muted);
+}
+
+.showing-band__form--editor input[type="text"],
+.showing-band__form--editor input[type="tel"],
+.showing-band__form--editor input[type="email"],
+.showing-band__form--editor input[type="url"],
+.showing-band__form--editor input[type="number"],
+.showing-band__form--editor select,
+.showing-band__form--editor textarea {
+	width: 100%;
+	min-height: 44px;
+	padding: 10px 12px;
+	border: 1px solid var(--color-muted);
+	background: transparent;
+	color: var(--color-on-dark);
+	font-family: var(--font-body);
+	font-size: 15px;
+}
+
+.showing-band__form--editor select {
+	background: var(--color-dark);
+}
+
+.showing-band__form--editor textarea {
+	min-height: 96px;
+	resize: vertical;
+}
+
+.showing-band__form--editor input:focus-visible,
+.showing-band__form--editor select:focus-visible,
+.showing-band__form--editor textarea:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 1px;
+	border-color: var(--color-accent);
+}
+
+.showing-band__form--editor button[type="submit"],
+.showing-band__form--editor .btn {
+	min-height: 48px;
+	padding: 0 28px;
+}
+
+.showing-band__form--editor button[type="submit"] {
+	appearance: none;
+	border: 1px solid var(--color-accent);
+	background: var(--color-accent);
+	color: var(--color-on-accent);
+	font-family: var(--font-body);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	cursor: pointer;
+}
+
+.showing-band__form--editor button[type="submit"]:hover,
+.showing-band__form--editor button[type="submit"]:focus-visible {
+	background: var(--color-accent-dark);
+	border-color: var(--color-accent-dark);
+}
+
+.showing-band__actions {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	align-items: center;
+}
+
+.showing-band__button {
+	min-height: 48px;
+	padding: 0 28px;
+}
+
+.showing-band__footnote {
+	font-size: 12px;
+	color: var(--color-on-dark-muted);
+}
+
+@media (max-width: 768px) {
+	.showing-band__inner {
+		padding-block: 48px;
+	}
+}
+
+/* -------------------------------------------------------------------------
    8. Header + primary navigation (desktop) / hamburger panel (mobile)
    ------------------------------------------------------------------------- */
 .site-header {
@@ -399,7 +592,9 @@ textarea.form-control {
 	width: auto;
 }
 
-.site-navigation {
+/* Primary navigation — scoped to the nav ID so plugin and UA list styles
+   cannot override the row layout or remove the list reset. */
+#site-navigation.site-navigation {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -409,17 +604,31 @@ textarea.form-control {
 	text-transform: uppercase;
 }
 
-.primary-menu {
+#site-navigation ul,
+#site-navigation .primary-menu,
+#primary-menu {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 24px;
 	list-style: none;
+	list-style-type: none;
+	list-style-image: none;
 	margin: 0;
 	padding: 0;
 }
 
-.primary-menu a {
+#site-navigation ul li,
+#site-navigation .primary-menu li,
+#primary-menu li {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+#site-navigation ul a,
+#site-navigation .primary-menu a,
+#primary-menu a {
 	display: inline-flex;
 	align-items: center;
 	min-height: 44px;
@@ -427,8 +636,10 @@ textarea.form-control {
 	color: var(--color-ink);
 }
 
-.primary-menu a:hover,
-.primary-menu a:focus-visible {
+#site-navigation ul a:hover,
+#site-navigation ul a:focus-visible,
+#site-navigation .primary-menu a:hover,
+#site-navigation .primary-menu a:focus-visible {
 	color: var(--color-muted);
 }
 
@@ -477,7 +688,7 @@ textarea.form-control {
 		display: inline-flex;
 	}
 
-	.site-navigation {
+	#site-navigation.site-navigation {
 		display: none;
 		flex-basis: 100%;
 		flex-direction: column;
@@ -486,21 +697,29 @@ textarea.form-control {
 		padding-bottom: 12px;
 	}
 
-	.site-navigation.is-open {
+	#site-navigation.site-navigation.is-open {
 		display: flex;
 	}
 
-	.primary-menu {
+	#site-navigation ul,
+	#site-navigation .primary-menu,
+	#primary-menu {
 		flex-direction: column;
 		align-items: stretch;
 		gap: 0;
+		margin: 0;
+		padding: 0;
 	}
 
-	.primary-menu li {
+	#site-navigation ul li,
+	#site-navigation .primary-menu li,
+	#primary-menu li {
 		border-bottom: 1px solid var(--color-line);
 	}
 
-	.primary-menu a {
+	#site-navigation ul a,
+	#site-navigation .primary-menu a,
+	#primary-menu a {
 		display: flex;
 		min-height: 44px;
 	}
@@ -517,7 +736,7 @@ textarea.form-control {
 }
 
 /* -------------------------------------------------------------------------
-   9. Footer (two widget rows; Row 2 = widget | footer menu | widget)
+   9. Footer (text left, legal links right, disclaimer full-width below)
    ------------------------------------------------------------------------- */
 .site-footer {
 	background: var(--color-dark);
@@ -526,90 +745,76 @@ textarea.form-control {
 	border-top: 1px solid #3E4341;
 }
 
-.site-footer .container {
+.site-footer .footer-inner {
 	display: flex;
-	flex-direction: column;
-	gap: 24px;
-	padding-block: 28px;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 24px;
+	padding: 20px 32px;
 }
 
 .site-footer a {
 	color: var(--color-footer-link);
 }
 
-.site-footer a:hover {
-	color: #FFFFFF;
+.footer-about {
+	margin: 0;
+	max-width: 640px;
+	line-height: 1.7;
 }
 
-.footer-row--primary {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 24px;
+.footer-nav {
+	min-width: 0;
 }
 
-.footer-row--secondary {
-	display: grid;
-	grid-template-columns: 1fr auto 1fr;
-	align-items: center;
-	gap: 16px 32px;
-	border-top: 1px solid #3E4341;
-	padding-top: 20px;
-}
-
-.footer-widget--left {
-	justify-self: start;
-}
-
-.footer-widget--right {
-	justify-self: end;
-}
-
-.footer-menu {
+.footer-menu,
+#footer-menu {
 	display: flex;
 	flex-wrap: wrap;
+	align-items: center;
 	gap: 8px 20px;
+	list-style: none;
+	list-style-type: none;
+	list-style-image: none;
+	margin: 0;
+	padding: 0;
+}
+
+.footer-menu li,
+#footer-menu li {
 	list-style: none;
 	margin: 0;
 	padding: 0;
 }
 
-.footer-menu a {
+.footer-menu a,
+#footer-menu a {
 	display: inline-flex;
 	align-items: center;
 	min-height: 44px;
+	color: var(--color-footer-link);
 	text-decoration: none;
 }
 
-.footer-menu a:hover {
+.footer-menu a:hover,
+#footer-menu a:hover {
+	color: #FFFFFF;
 	text-decoration: underline;
 }
 
-.site-footer .widget-title {
-	margin: 0 0 8px;
-	font-family: var(--font-body);
-	font-size: 12px;
-	font-weight: 600;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
-	color: var(--color-on-dark-muted);
-}
-
-.site-footer .widget > *:last-child {
-	margin-bottom: 0;
+.footer-disclaimer {
+	flex-basis: 100%;
+	margin: 0;
+	line-height: 1.7;
 }
 
 @media (max-width: 859px) {
-	.footer-row--primary {
-		grid-template-columns: 1fr;
-	}
-
-	.footer-row--secondary {
-		grid-template-columns: 1fr;
-	}
-
-	.footer-widget--left,
-	.footer-widget--right {
-		justify-self: start;
+	.site-footer .footer-inner {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 12px;
+		padding: 20px;
 	}
 }
 
